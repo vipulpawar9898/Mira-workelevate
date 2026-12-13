@@ -1,0 +1,107 @@
+# Test results: python3 -m unittest discover tests -v   (run from Mira/, offline, no API calls, Python 3.12.1, 2026-12-13 17:00)
+
+test_model_input_is_private (test_ask.TestAsk.test_model_input_is_private)
+What would be sent to Gemini: only this rider's own records, nothing forgotten, future or from ZZ. ... ok
+test_network_failure_falls_back (test_ask.TestAsk.test_network_failure_falls_back) ... ok
+test_short_time_is_india_time_on_the_shuttle_day (test_ask.TestAsk.test_short_time_is_india_time_on_the_shuttle_day) ... ok
+test_unsafe_model_answer_is_replaced (test_ask.TestAsk.test_unsafe_model_answer_is_replaced) ... ok
+test_without_key_uses_the_rule_based_reply (test_ask.TestAsk.test_without_key_uses_the_rule_based_reply) ... ok
+test_confirmed_gate (test_ask.TestSafetyCheck.test_confirmed_gate) ... ok
+test_no_confirmed_gate_means_no_gate_advice (test_ask.TestSafetyCheck.test_no_confirmed_gate_means_no_gate_advice) ... ok
+test_board_when_no_current_gate_given (test_explain.TestRepliesForEveryOutcome.test_board_when_no_current_gate_given) ... ok
+test_cancelled_pass (test_explain.TestRepliesForEveryOutcome.test_cancelled_pass) ... ok
+test_disagreement (test_explain.TestRepliesForEveryOutcome.test_disagreement) ... ok
+test_next_step_for_every_outcome (test_explain.TestRepliesForEveryOutcome.test_next_step_for_every_outcome)
+A confirmed gate drafts the reply (never sent); anything else is a hold naming who must act. ... ok
+test_next_step_on_real_data_never_drafts_without_a_confirmed_gate (test_explain.TestRepliesForEveryOutcome.test_next_step_on_real_data_never_drafts_without_a_confirmed_gate) ... ok
+test_no_pass (test_explain.TestRepliesForEveryOutcome.test_no_pass) ... ok
+test_no_sheet (test_explain.TestRepliesForEveryOutcome.test_no_sheet) ... ok
+test_shared_login (test_explain.TestRepliesForEveryOutcome.test_shared_login) ... ok
+test_unknown_login (test_explain.TestRepliesForEveryOutcome.test_unknown_login) ... ok
+test_same_question_different_answers (test_explain.TestRobinVsMira.test_same_question_different_answers) ... ok
+test_843_stay_at_gate_4 (test_explain.TestStoryReplies.test_843_stay_at_gate_4) ... ok
+test_852_still_checking (test_explain.TestStoryReplies.test_852_still_checking) ... ok
+test_853_walk_to_gate_7_and_names_the_tempting_mistake (test_explain.TestStoryReplies.test_853_walk_to_gate_7_and_names_the_tempting_mistake) ... ok
+test_854_forgotten_note_is_never_shown (test_explain.TestStoryReplies.test_854_forgotten_note_is_never_shown) ... ok
+test_other_organisation_is_never_shown (test_explain.TestStoryReplies.test_other_organisation_is_never_shown) ... ok
+test_withdrawn_and_future_records_are_never_shown (test_explain.TestStoryReplies.test_withdrawn_and_future_records_are_never_shown) ... ok
+test_story_1000 (test_live.TestLiveDemo.test_story_1000) ... ok
+test_story_10000_and_robin_is_untouched (test_live.TestLiveDemo.test_story_10000_and_robin_is_untouched) ... ok
+test_official_checker_passes_every_part_and_size (test_practice.TestAcceptance.test_official_checker_passes_every_part_and_size) ... ok
+test_drafts_pending_forwards_and_unreadable_cannot_authorise (test_practice.TestContext.test_drafts_pending_forwards_and_unreadable_cannot_authorise) ... ok
+test_guides_one_per_topic_matching_gate_within_budget (test_practice.TestContext.test_guides_one_per_topic_matching_gate_within_budget) ... ok
+test_hold_on_disagreement_or_missing_confirmation (test_practice.TestContext.test_hold_on_disagreement_or_missing_confirmation) ... ok
+test_no_eligible_blocks_at_all (test_practice.TestContext.test_no_eligible_blocks_at_all) ... ok
+test_no_guides_on_hold_and_budget_never_exceeded (test_practice.TestContext.test_no_guides_on_hold_and_budget_never_exceeded) ... ok
+test_print_when_sheet_and_marshal_agree (test_practice.TestContext.test_print_when_sheet_and_marshal_agree) ... ok
+test_end_is_exclusive (test_practice.TestMemory.test_end_is_exclusive) ... ok
+test_future_fact_has_no_effect_before_its_time (test_practice.TestMemory.test_future_fact_has_no_effect_before_its_time) ... ok
+test_other_peoples_notes_and_other_routes_are_private (test_practice.TestMemory.test_other_peoples_notes_and_other_routes_are_private) ... ok
+test_revoked_fact_is_hidden_from_that_minute (test_practice.TestMemory.test_revoked_fact_is_hidden_from_that_minute) ... ok
+test_story_forget_then_ask_about_the_past (test_practice.TestMemory.test_story_forget_then_ask_about_the_past) ... ok
+test_deactivating_a_matched_user_after_preview (test_practice.TestPeople.test_deactivating_a_matched_user_after_preview)
+Live change: the previewed person is deactivated, so the same query must not select them again. ... ok
+test_me_means_the_caller (test_practice.TestPeople.test_me_means_the_caller) ... ok
+test_missing_name_on_an_account_does_not_crash (test_practice.TestPeople.test_missing_name_on_an_account_does_not_crash) ... ok
+test_name_is_trimmed_and_case_insensitive (test_practice.TestPeople.test_name_is_trimmed_and_case_insensitive) ... ok
+test_one_two_and_zero_matches (test_practice.TestPeople.test_one_two_and_zero_matches) ... ok
+test_only_active_members_of_that_org_and_route_count (test_practice.TestPeople.test_only_active_members_of_that_org_and_route_count) ... ok
+test_partial_name_never_matches (test_practice.TestPeople.test_partial_name_never_matches) ... ok
+test_same_id_in_another_organisation_is_a_different_person (test_practice.TestPeople.test_same_id_in_another_organisation_is_a_different_person) ... ok
+test_hold_message_keeps_null_gate (test_practice.TestRush.test_hold_message_keeps_null_gate) ... ok
+test_impossible_schedule_is_reported_not_faked (test_practice.TestRush.test_impossible_schedule_is_reported_not_faked) ... ok
+test_real_data_reaches_the_proven_maximum (test_practice.TestRush.test_real_data_reaches_the_proven_maximum) ... ok
+test_small_case_all_rules_hold (test_practice.TestRush.test_small_case_all_rules_hold) ... ok
+test_official_checker_passes_both_sizes (test_shuttle.TestAcceptance.test_official_checker_passes_both_sizes) ... ok
+test_one_row_per_question_with_unique_ids (test_shuttle.TestAcceptance.test_one_row_per_question_with_unique_ids) ... ok
+test_shuffled_and_duplicated_input_gives_identical_answers (test_shuttle.TestAcceptance.test_shuffled_and_duplicated_input_gives_identical_answers) ... ok
+test_access_end_is_exclusive (test_shuttle.TestDecision.test_access_end_is_exclusive) ... ok
+test_disagreement_gives_no_gate_but_keeps_both_sources (test_shuttle.TestDecision.test_disagreement_gives_no_gate_but_keeps_both_sources) ... ok
+test_draft_and_unconfirmed_cannot_authorise (test_shuttle.TestDecision.test_draft_and_unconfirmed_cannot_authorise) ... ok
+test_future_rows_are_invisible (test_shuttle.TestDecision.test_future_rows_are_invisible) ... ok
+test_missing_confirmation_gives_no_gate (test_shuttle.TestDecision.test_missing_confirmation_gives_no_gate) ... ok
+test_newer_marshal_takes_over_when_posted (test_shuttle.TestDecision.test_newer_marshal_takes_over_when_posted) ... ok
+test_no_sheet_means_no_decision_but_note_still_shown (test_shuttle.TestDecision.test_no_sheet_means_no_decision_but_note_still_shown) ... ok
+test_other_organisation_and_other_day_are_ignored (test_shuttle.TestDecision.test_other_organisation_and_other_day_are_ignored) ... ok
+test_revision_tie_broken_by_later_posting (test_shuttle.TestDecision.test_revision_tie_broken_by_later_posting) ... ok
+test_row_that_expires_when_posted_is_never_visible (test_shuttle.TestDecision.test_row_that_expires_when_posted_is_never_visible) ... ok
+test_sheet_and_marshal_ranked_independently (test_shuttle.TestDecision.test_sheet_and_marshal_ranked_independently) ... ok
+test_all_four_groups (test_shuttle.TestHappyPath.test_all_four_groups) ... ok
+test_output_has_exactly_the_five_fields (test_shuttle.TestHappyPath.test_output_has_exactly_the_five_fields) ... ok
+test_alias_start_inclusive_end_exclusive (test_shuttle.TestIdentity.test_alias_start_inclusive_end_exclusive) ... ok
+test_inactive_employee_is_ignored (test_shuttle.TestIdentity.test_inactive_employee_is_ignored) ... ok
+test_login_is_case_insensitive (test_shuttle.TestIdentity.test_login_is_case_insensitive) ... ok
+test_other_organisation_is_ignored (test_shuttle.TestIdentity.test_other_organisation_is_ignored) ... ok
+test_question_from_other_organisation_sees_nothing (test_shuttle.TestIdentity.test_question_from_other_organisation_sees_nothing) ... ok
+test_shared_address_is_ambiguous (test_shuttle.TestIdentity.test_shared_address_is_ambiguous) ... ok
+test_shared_with_inactive_still_resolves_to_the_active_one (test_shuttle.TestIdentity.test_shared_with_inactive_still_resolves_to_the_active_one) ... ok
+test_unknown_login (test_shuttle.TestIdentity.test_unknown_login) ... ok
+test_blank_lines_are_skipped (test_shuttle.TestLoading.test_blank_lines_are_skipped) ... ok
+test_duplicate_records_are_kept_once (test_shuttle.TestLoading.test_duplicate_records_are_kept_once) ... ok
+test_exact_text_is_preserved (test_shuttle.TestNote.test_exact_text_is_preserved) ... ok
+test_latest_live_note_wins (test_shuttle.TestNote.test_latest_live_note_wins) ... ok
+test_other_peoples_and_other_organisations_notes_are_private (test_shuttle.TestNote.test_other_peoples_and_other_organisations_notes_are_private) ... ok
+test_start_inclusive_forgot_exclusive (test_shuttle.TestNote.test_start_inclusive_forgot_exclusive) ... ok
+test_cancel_keeps_proof_and_clears_decision_and_note (test_shuttle.TestPassage.test_cancel_keeps_proof_and_clears_decision_and_note) ... ok
+test_equal_pass_number_latest_sent_wins (test_shuttle.TestPassage.test_equal_pass_number_latest_sent_wins) ... ok
+test_fake_sender_is_ignored (test_shuttle.TestPassage.test_fake_sender_is_ignored) ... ok
+test_highest_pass_number_wins_numerically (test_shuttle.TestPassage.test_highest_pass_number_wins_numerically) ... ok
+test_malformed_first_line_is_ignored (test_shuttle.TestPassage.test_malformed_first_line_is_ignored) ... ok
+test_mixed_offsets_compare_as_real_times (test_shuttle.TestPassage.test_mixed_offsets_compare_as_real_times) ... ok
+test_must_be_sent_and_received_by_question_time (test_shuttle.TestPassage.test_must_be_sent_and_received_by_question_time) ... ok
+test_no_pass_clears_decision_and_note (test_shuttle.TestPassage.test_no_pass_clears_decision_and_note) ... ok
+test_pass_only_in_second_line_is_ignored (test_shuttle.TestPassage.test_pass_only_in_second_line_is_ignored) ... ok
+test_quoted_forward_is_ignored (test_shuttle.TestPassage.test_quoted_forward_is_ignored) ... ok
+test_recipient_alias_is_the_one_used_and_case_insensitive (test_shuttle.TestPassage.test_recipient_alias_is_the_one_used_and_case_insensitive) ... ok
+test_recipient_resolved_at_sent_time (test_shuttle.TestPassage.test_recipient_resolved_at_sent_time) ... ok
+test_sender_is_case_insensitive (test_shuttle.TestPassage.test_sender_is_case_insensitive) ... ok
+test_shared_recipient_is_rejected (test_shuttle.TestPassage.test_shared_recipient_is_rejected) ... ok
+test_yesterdays_pass_is_ignored (test_shuttle.TestPassage.test_yesterdays_pass_is_ignored) ... ok
+test_29_active_mira_sens_in_the_large_company (test_shuttle.TestStory.test_29_active_mira_sens_in_the_large_company) ... ok
+test_mira_timeline_1000 (test_shuttle.TestStory.test_mira_timeline_1000) ... ok
+test_mira_walks_and_robin_stays_10000 (test_shuttle.TestStory.test_mira_walks_and_robin_stays_10000) ... ok
+
+----------------------------------------------------------------------
+Ran 97 tests in 9.720s
+
+OK
