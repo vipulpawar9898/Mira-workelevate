@@ -1,7 +1,7 @@
 """Benchmark: baseline vs entry, same machine, same inputs. Writes results/benchmarks.md.
 
-Usage (from Mira/):  python3 bench.py            # everything (the 10,000 shuttle baseline takes ~11 min)
-                     python3 bench.py --quick    # skip the slow 10,000 shuttle baseline
+Usage (from Mira/):  python3 benchmark/bench.py            # everything (the 10,000 shuttle baseline takes ~11 min)
+                     python3 benchmark/bench.py --quick    # skip the slow 10,000 shuttle baseline
 
 How each number is measured
   total seconds   wall time of a fresh process, including reading input and writing all output
@@ -22,15 +22,17 @@ import tempfile
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent       # Mira/
+BENCH = Path(__file__).resolve().parent             # Mira/benchmark/
 PRACTICE = ROOT / "practice"
-sys.path.insert(0, str(ROOT))          # Mira/ first: "baseline" means Mira/baseline.py
+sys.path.insert(0, str(ROOT))          # Mira/: provides "mira"
+sys.path.insert(0, str(BENCH))         # benchmark/ first: "baseline" means benchmark/baseline.py
 sys.path.append(str(PRACTICE))         # practice/ last: provides "solve"
-import baseline as shuttle_baseline  # noqa: E402  (Mira/baseline.py)
+import baseline as shuttle_baseline  # noqa: E402  (benchmark/baseline.py)
 import mira  # noqa: E402
 import solve  # noqa: E402
 
-# practice/baseline.py has the same file name as Mira/baseline.py, so load it under its own name
+# practice/baseline.py has the same file name as benchmark/baseline.py, so load it under its own name
 _spec = importlib.util.spec_from_file_location("baseline_practice", PRACTICE / "baseline.py")
 assert _spec is not None and _spec.loader is not None, "practice/baseline.py not found"
 baseline_practice = importlib.util.module_from_spec(_spec)
@@ -131,7 +133,7 @@ def bench_shuttle(quick, repeats):
     for size in ("1000", "10000"):
         folder = "data/%s/shuttle" % size
         upd = update_cost(size)
-        for name, script in (("Baseline", "baseline.py"), ("Entry", "mira.py")):
+        for name, script in (("Baseline", "benchmark/baseline.py"), ("Entry", "mira.py")):
             command = [sys.executable, script, folder]
             if name == "Baseline" and quick and size == "10000":
                 lines.append("| %s | Baseline | not measured (--quick) | not measured | %.3f s | not measured |"

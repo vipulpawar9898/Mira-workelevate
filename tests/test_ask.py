@@ -9,7 +9,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-import ask  # noqa: E402
+from chief import ask  # noqa: E402
 
 FOLDER = ROOT / "data" / "1000" / "shuttle"
 MIRA = "mira.sen@tamarind.example"

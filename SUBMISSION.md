@@ -30,7 +30,7 @@
 - **Included outputs for both sizes and the checker results:**
   - `pilot.jsonl`: `Correct groups 4452/4452 | 20.00/20`, PASS.
   - `rollout.jsonl`: `Correct groups 44500/44500 | 20.00/20`, PASS.
-  - The four page-two practice exercises are also solved, and all nine practice checker runs pass. Their outputs are in `practice/output/`, with the decision log in `PRACTICE.md`.
+  - The four page-two practice exercises are also solved, and all nine practice checker runs pass. Their outputs are in `practice/output/`, with the decision log in `docs/PRACTICE.md`.
 
 ## One decision in plain English
 
@@ -79,12 +79,12 @@ At the end, the program checks that the step-by-step answers equal a full recomp
 **Machine and method:**
 - **Machine:** Apple M1, 8 GB RAM, macOS (Darwin 27.2.0), Python 3.12.1.
 - **Same setup for all four runs:** the same machine, inputs and questions.
-- **Baseline:** `baseline.py` applies exactly the same rules with no index, scanning every record for every question. Its output is byte-identical to the entry's at both sizes.
+- **Baseline:** `benchmark/baseline.py` applies exactly the same rules with no index, scanning every record for every question. Its output is byte-identical to the entry's at both sizes.
 - **Total seconds:** the full run, including input loading and output, timed as a separate process.
 - **Peak memory:** the process's maximum resident set size, from `os.wait4` (`ru_maxrss`).
 - **Repeats:** entry rows are the median of 3 runs; the slow baseline is run once at each size.
 - **Time after one update:** one new boarding-staff row for R017 is applied, and only the questions it affects are re-answered.
-- **Not measured:** everything in the table was measured, and nothing is estimated. The first update in a process also builds a record-ID map once (23 ms at 1,000, 291 ms at 10,000), which is shown separately in `results/benchmarks.md`. The table produced by `python3 bench.py` is in that file too.
+- **Not measured:** everything in the table was measured, and nothing is estimated. The first update in a process also builds a record-ID map once (23 ms at 1,000, 291 ms at 10,000), which is shown separately in `results/benchmarks.md`. The table produced by `python3 benchmark/bench.py` is in that file too.
 
 | People | Approach | Total seconds | Peak memory in MiB | Time after one update | Checker points |
 | ---: | --- | ---: | ---: | ---: | ---: |
@@ -172,16 +172,16 @@ Each pass is filed under the owner of the address at its **sent** time.
 | Decision | Best visible approved sheet and best confirmed marshal, chosen independently; the gate only if both agree | A null gate means "ask the transport desk" |
 | Note | Latest note started and not forgotten | — |
 
-**4. Explain** (`explain.py`). Gives the rider's reply, the records used, the records rejected with reasons, and a simulated next step: a drafted message, or a hold naming who must act. It reads only the asker's own organisation and addresses.
+**4. Explain** (`chief/explain.py`). Gives the rider's reply, the records used, the records rejected with reasons, and a simulated next step: a drafted message, or a hold naming who must act. It reads only the asker's own organisation and addresses.
 
-**5. Live updates** (`Index.add` + `live.py`).
+**5. Live updates** (`Index.add` + `chief/live.py`).
 - **Lazy maps:** the first update builds a record-ID map (a normal run never pays for it).
 - **Duplicates:** an identical record is skipped.
 - **Corrections:** a record with the same ID replaces the old version.
 - **New records:** only that record's drawer is changed, and only the questions touching that rider or trip are re-answered (about 0.5–5 ms).
 - **Check:** every live run ends by comparing against a full recomputation.
 
-**6. Optional Gemini chat** (`ask.py`, RAG).
+**6. Optional Gemini chat** (`chief/ask.py`, RAG).
 1. **Retrieve:** the rules engine retrieves this rider's facts at that minute. They are already privacy-filtered.
 2. **Generate:** Gemini (`gemini-flash-lite-latest`, temperature 0) answers the free-text question from those facts only.
 3. **Safety check:** an answer that sends the rider to an unconfirmed gate is replaced by the rule-based reply.

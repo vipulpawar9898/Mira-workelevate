@@ -14,7 +14,7 @@ Loaded only when --live is used, so normal runs pay nothing for it.
 import json
 import time
 
-import explain
+from chief import explain
 import mira
 
 

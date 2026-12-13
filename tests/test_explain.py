@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-import explain  # noqa: E402
+from chief import explain  # noqa: E402
 import mira  # noqa: E402
 from test_shuttle import T, World, alias, base_world, dispatch, mail, note  # noqa: E402
 

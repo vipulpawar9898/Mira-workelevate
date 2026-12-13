@@ -45,9 +45,9 @@ section "9. Practice 04: the 9:00 rush, 24 workers and the live change to 20"
  python3 check.py rush 10000 /tmp/mira-rush-20.jsonl --workers 20 && \
  python3 solve.py rush data/10000 --workers 20 --show U03214 && rm -f /tmp/mira-rush-24.jsonl /tmp/mira-rush-20.jsonl)
 
-section "10. Measured performance (results/benchmarks.md, from: python3 bench.py)"
+section "10. Measured performance (results/benchmarks.md, from: python3 benchmark/bench.py)"
 if [ -f results/benchmarks.md ]; then sed -n '/^## Main/,/^## Practice 01/p' results/benchmarks.md | sed '$d'
-else echo "Run: python3 bench.py"; fi
+else echo "Run: python3 benchmark/bench.py"; fi
 
 section "11. Tests"
 python3 -m unittest discover tests 2>&1 | tail -3

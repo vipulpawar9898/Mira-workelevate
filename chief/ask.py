@@ -21,11 +21,11 @@ import urllib.request
 
 from pathlib import Path
 
-import explain
+from chief import explain
 import mira
 
 
-def load_env(path=Path(__file__).resolve().parent / ".env"):
+def load_env(path=Path(__file__).resolve().parent.parent / ".env"):
     """Read KEY=VALUE lines from Mira/.env (standard library only). A variable already set in the shell wins."""
     if not path.is_file():
         return

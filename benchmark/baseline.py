@@ -2,7 +2,7 @@
 
 Same rules as mira.py, written independently, with no indexes: every question scans every
 record list. Timestamps are parsed once at load so the comparison measures lookups, not parsing.
-Usage:  python3 baseline.py data/1000/shuttle > baseline.jsonl
+Usage (from Mira/):  python3 benchmark/baseline.py data/1000/shuttle > baseline.jsonl
 """
 import argparse
 import json

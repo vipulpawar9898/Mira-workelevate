@@ -73,4 +73,4 @@ The 24 practice tests in `tests/test_practice.py` cover:
 - **If the inputs doubled overnight:** load time and memory grow linearly, and per-request time stays flat. Rush still needs only one or two simulations, because it tries the proven maximum first.
 
 ## Measurements
-See `results/benchmarks.md` (produced by `python3 bench.py` from `Mira/`). It reports load or index time, total run time, peak memory and warm p95 lookup time (five passes, value at position ceil(0.95 × n)) for baseline and entry at both sizes. For rush it reports full share, simulated p95, last finish, real run time and memory.
+See `results/benchmarks.md` (produced by `python3 benchmark/bench.py` from `Mira/`). It reports load or index time, total run time, peak memory and warm p95 lookup time (five passes, value at position ceil(0.95 × n)) for baseline and entry at both sizes. For rush it reports full share, simulated p95, last finish, real run time and memory.

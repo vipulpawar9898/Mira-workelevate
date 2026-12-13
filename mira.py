@@ -388,18 +388,18 @@ def main():
     cli.add_argument("--chat", action="store_true", help="interactive: ask Chief questions in your own words")
     args = cli.parse_args()
     if args.ask or args.chat:
-        import ask                             # loaded only on request; needs GEMINI_API_KEY for model wording
+        from chief import ask                             # loaded only on request; needs GEMINI_API_KEY for model wording
         if args.chat:
             ask.chat(args.folder)
         else:
             sys.stdout.write(ask.run_once(args.folder, *args.ask))
         return
     if args.live:
-        import live                            # loaded only on request
+        from chief import live                            # loaded only on request
         sys.stdout.write(live.run(args.folder, args.live, args.watch))
         return
     if args.explain:
-        import explain                         # loaded only on request: normal runs stay lean
+        from chief import explain                         # loaded only on request: normal runs stay lean
         sys.stdout.write(explain.run(args.folder, args.explain))
         return
 
