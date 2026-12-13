@@ -113,3 +113,89 @@ At the end, the program checks that the step-by-step answers equal a full recomp
 - **A correction that reuses a record ID** is treated as replacing the old version. Whether both should count is a policy decision.
 - **Identity** rests only on the login and the address book. A real deployment needs proper sign-in.
 - **Ties absent from this data** (equal pass numbers or revisions) follow the documented rule: later sent time, then later posted time. They are unit-tested on synthetic data only.
+
+## System design
+
+```
+ input folder (.jsonl)
+        │
+        ▼
+ 1. READ ONCE ───── json.loads on large chunks (one call per ~800 KB, not per line); times → epoch numbers, cached
+        │
+        ▼
+ 2. DRAWERS ─────── dict: tuple key → list of tuple records, sorted best first; junk dropped while reading
+        │
+        ▼
+ 3. RULES ENGINE ── per question, at its exact minute: identity → passage → decision → note
+        │
+   ┌────────────────┬─────────────────────┬──────────────────────┬──────────────────────────┐
+   ▼                ▼                     ▼                      ▼
+ answers           --explain             --live                 --ask / --chat (optional)
+ pilot/rollout     reply, evidence,      one drawer changes,    rules retrieve the rider's facts,
+ → checker 20/20   rejected records,     only affected          Gemini words the answer (RAG),
+ (no model, $0)    simulated next step   questions re-answered, safety check on gates
+                   (no model)            duplicates skipped     (about 600–950 tokens per question)
+```
+
+**1. Reading.**
+- `read_table` decodes many lines with one `json.loads` call: about 40 calls for 127,000 records.
+- Record IDs already seen are skipped.
+- Every timestamp, at `+05:30` or `+00:00`, becomes one epoch number. Each distinct string is converted once and cached.
+
+**2. Drawers: dictionaries with tuple keys and tuple records.**
+
+| Drawer | Key | Value (tuples, best first) |
+| --- | --- | --- |
+| `active` | set of `(org, staff)` | — |
+| `aliases` | `(org, email)` | `(start, end, staff, alias id)` |
+| `passes` | `(org, staff, day)` | `(pass no, sent, received, mail id, alias id, trip)`, highest pass first |
+| `dispatch` | `(org, trip, day)` | `{"sheet": [...], "marshal": [...]}` of `(revision, at, access_ends, id, gate, route)`, newest first |
+| `notes` | `(org, owner)` | `(start, forgot, note id, text)`, latest first |
+
+- **Dictionaries** give direct lookup instead of a scan.
+- **Tuple keys** keep organisations and days apart by construction, so ZZ data can never mix in.
+- **Sorted lists** let each lookup take the first record valid at that minute.
+- **Tuples** keep memory low.
+
+Rejected while loading, so a question never sees them:
+- mail not from `tickets@tamarind.example`, or whose first line is not exactly a pass, which covers forwards and lookalike senders;
+- sheets that are not approved, and marshal checks that are not confirmed.
+
+Each pass is filed under the owner of the address at its **sent** time.
+
+**3. Rules engine** (`answer` in `mira.py`). Validity is `start ≤ t < end`.
+
+| Step | Rule | If it fails |
+| --- | --- | --- |
+| Identity | Exactly one active owner of the login in this organisation | All four groups are null |
+| Passage | Best pass sent and received by `t` | Passage, decision and note are null; a Cancel keeps the passage with a null trip |
+| Decision | Best visible approved sheet and best confirmed marshal, chosen independently; the gate only if both agree | A null gate means "ask the transport desk" |
+| Note | Latest note started and not forgotten | — |
+
+**4. Explain** (`explain.py`). Gives the rider's reply, the records used, the records rejected with reasons, and a simulated next step: a drafted message, or a hold naming who must act. It reads only the asker's own organisation and addresses.
+
+**5. Live updates** (`Index.add` + `live.py`).
+- **Lazy maps:** the first update builds a record-ID map (a normal run never pays for it).
+- **Duplicates:** an identical record is skipped.
+- **Corrections:** a record with the same ID replaces the old version.
+- **New records:** only that record's drawer is changed, and only the questions touching that rider or trip are re-answered (about 0.5–5 ms).
+- **Check:** every live run ends by comparing against a full recomputation.
+
+**6. Optional Gemini chat** (`ask.py`, RAG).
+1. **Retrieve:** the rules engine retrieves this rider's facts at that minute. They are already privacy-filtered.
+2. **Generate:** Gemini (`gemini-flash-lite-latest`, temperature 0) answers the free-text question from those facts only.
+3. **Safety check:** an answer that sends the rider to an unconfirmed gate is replaced by the rule-based reply.
+4. **Fallback:** with no key or no network, the rule-based reply is used.
+
+The key is read from the git-ignored `.env`.
+
+**7. Practice** (`practice/solve.py`). The same pattern: build once, then look up.
+
+| Track | Index | Answer |
+| --- | --- | --- |
+| People | `(org, route, normalised name)` → active members | 1 match gives match, 2 or more give ask, 0 gives none; deactivation removes a person from their own buckets only |
+| Memory | Shared and owned facts by route | Plan at `as_of`; forget and revoke applied at request time |
+| Context | `(org, route, day)` → readable blocks | Print only if the docs and the board agree; guides added cheapest first, one per topic, within budget |
+| Rush | Jobs in priority tiers (deques) | Simulation that tries the proven upper bound first: 4,793 full at 24 workers, 3,530 at 20 |
+
+**8. Scaling path.** The drawers map onto Redis sorted sets keyed the same way, record changes arrive through an event stream (with deduplication by record ID), and `answer` is served behind an API. The rules and the tests stay the same.
